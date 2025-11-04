@@ -22,7 +22,6 @@ df = pd.DataFrame(data)
 print("----- First 5 Rows -----")
 print(df.head(), "\n")
 
-# Step 3: Basic Info
 print("----- Dataset Info -----")
 print(df.info(), "\n")
 
@@ -40,7 +39,7 @@ top_products = df.groupby('Product Name')['Sales'].sum().sort_values(ascending=F
 print("----- Top 3 Products by Sales -----")
 print(top_products, "\n")
 
-# Step 6: Sales by Region
+
 sales_by_region = df.groupby('Region')['Sales'].sum().sort_values(ascending=False)
 print("----- Sales by Region -----")
 print(sales_by_region, "\n")
@@ -51,7 +50,7 @@ monthly_sales = df.groupby('Month')['Sales'].sum()
 print("----- Monthly Sales Trend -----")
 print(monthly_sales, "\n")
 
-# Step 8: Monthly Growth Rate (%)
+
 growth_rate = monthly_sales.pct_change().fillna(0) * 100
 print("----- Monthly Growth Rate (%) -----")
 print(growth_rate, "\n")
@@ -70,4 +69,5 @@ with pd.ExcelWriter("Sales_Analysis_Report.xlsx") as writer:
     sales_by_region.to_excel(writer, sheet_name='Sales_by_Region')
     monthly_sales.to_excel(writer, sheet_name='Monthly_Sales')
     growth_rate.to_excel(writer, sheet_name='Growth_Rate')
+
 
